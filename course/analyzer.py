@@ -35,6 +35,24 @@ with open("text.txt", "r", encoding="utf-8") as file:
         count += 1
     print("Количество строк: ", count)
 
+    count = 0
+    count2 = 0
+    count3 = 0
+    file.seek(0)
+    for line in file:
+        if line.strip().endswith("."):
+            count += 1
+        if line.strip().endswith("!"):
+            count2 += 1
+        if line.strip().endswith("?"):
+            count3 += 1
+    print("Количество предложений с точкой: ", count)
+    print("Количество предложений с восклицательным знаком: ", count2)
+    print("Количество предложений с вопросительным знаком: ", count3)
+
+
+
+
 
 
 
