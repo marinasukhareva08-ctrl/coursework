@@ -20,3 +20,22 @@ with open("text.txt", "r", encoding="utf-8") as file:
         len(line)
         count = count + len(line.strip())
     print("Количество символов: ", count)
+
+    count = 0
+    file.seek(0)
+    for line in file:
+        for ch in line:
+            if not ch.isspace():
+                count += 1
+    print("Количество символов без пробела: ", count)
+
+    count = 0
+    file.seek(0)
+    for line in file:
+        count += 1
+    print("Количество строк: ", count)
+
+
+
+
+
