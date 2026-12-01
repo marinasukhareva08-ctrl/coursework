@@ -7,48 +7,35 @@
 #6.поиск по ключевым словам(указать номер строки и номер слова)
 
 with open("text.txt", "r", encoding="utf-8") as file:
-    count = 0
+    word_count = 0
+    symbol_count = 0
+    symbol_without_a_space_count = 0
+    row_count = 0
+    sentences_with_period_count = 0
+    sentences_with_exclamation_count = 0
+    sentences_with_question_count = 0
     for line in file:
         words = line.split()
         length = len(words)
-        count = count + length
-    print("Количество слов: ", count)
-
-    count = 0
-    file.seek(0)
-    for line in file:
-        len(line)
-        count = count + len(line.strip())
-    print("Количество символов: ", count)
-
-    count = 0
-    file.seek(0)
-    for line in file:
+        word_count = word_count + length
+        symbol_count = symbol_count + len(line.strip())
+        row_count += 1
+        if line.strip().endswith("."):
+            sentences_with_period_count += 1
+        if line.strip().endswith("!"):
+            sentences_with_exclamation_count += 1
+        if line.strip().endswith("?"):
+            sentences_with_question_count += 1
         for ch in line:
             if not ch.isspace():
-                count += 1
-    print("Количество символов без пробела: ", count)
-
-    count = 0
-    file.seek(0)
-    for line in file:
-        count += 1
-    print("Количество строк: ", count)
-
-    count = 0
-    count2 = 0
-    count3 = 0
-    file.seek(0)
-    for line in file:
-        if line.strip().endswith("."):
-            count += 1
-        if line.strip().endswith("!"):
-            count2 += 1
-        if line.strip().endswith("?"):
-            count3 += 1
-    print("Количество предложений с точкой: ", count)
-    print("Количество предложений с восклицательным знаком: ", count2)
-    print("Количество предложений с вопросительным знаком: ", count3)
+                symbol_without_a_space_count += 1
+    print("Количество слов: ", word_count)
+    print("Количество символов: ", symbol_count)
+    print("Количество символов без пробела: ", symbol_without_a_space_count)
+    print("Количество строк: ", row_count)
+    print("Количество предложений с точкой: ", sentences_with_period_count)
+    print("Количество предложений с восклицательным знаком: ", sentences_with_exclamation_count)
+    print("Количество предложений с вопросительным знаком: ", sentences_with_question_count)
 
 
 
