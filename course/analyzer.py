@@ -4,9 +4,20 @@
 #3.символы без пробелов
 #4.количество строк
 #5.предложение ( по . ! ?)
-#6.поиск по ключевым словам(указать номер строки и номер слова)
+#6.поиск по ключевым словам(указать номер строки и номер слова):
+ #1.вывести текст на экран
+ #2.прочитать слово от пользователя
+ #3.выделить слово
+import os
 
-with open("text.txt", "r", encoding="utf-8") as file:
+file_names = os.listdir()
+for i,file in enumerate(file_names,1):
+    print(f"{i}.{file}")
+file_number = input("Выберите файл: ")
+file_name = file_names[int(file_number)-1]
+
+
+with open(file_name, "r", encoding="utf-8") as file:
     word_count = 0
     symbol_count = 0
     symbol_without_a_space_count = 0
@@ -36,6 +47,11 @@ with open("text.txt", "r", encoding="utf-8") as file:
     print("Количество предложений с точкой: ", sentences_with_period_count)
     print("Количество предложений с восклицательным знаком: ", sentences_with_exclamation_count)
     print("Количество предложений с вопросительным знаком: ", sentences_with_question_count)
+
+    file.seek(0)
+    word = input("Введите слово: ")
+    text = file.read().replace(word, f"\033[31m{word}\033[0m")
+    print(text)
 
 
 
